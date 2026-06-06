@@ -1,8 +1,33 @@
-from insurance.constants import SCHEMA_FILE_PATH
-from insurance.utils.main_utils import read_yaml_file
+from insurance.entity.config_entity import (
+    TrainingPipelineConfig,
+    DataIngestionConfig,
+    DataValidationConfig,
+)
+from insurance.components.data_ingestion import DataIngestion
+from insurance.components.data_validation import DataValidation
 
 
-schema = read_yaml_file(SCHEMA_FILE_PATH)
+training_pipeline_config = TrainingPipelineConfig()
 
-print(schema)
-print("Schema file loaded successfully.")
+data_ingestion_config = DataIngestionConfig(
+    training_pipeline_config=training_pipeline_config
+)
+
+data_ingestion = DataIngestion(
+    data_ingestion_config=data_ingestion_config
+)
+
+data_ingestion_artifact = data_ingestion.initiate_data_ingestion()
+
+data_validation_config = DataValidationConfig(
+    training_pipeline_config=training_pipeline_config
+)
+
+data_validation = DataValidation(
+    data_ingestion_artifact=data_ingestion_artifact,
+    data_validation_config=data_validation_config,
+)
+
+data_validation_artifact = data_validation.initiate_data_validation()
+
+print(data_validation_artifact)

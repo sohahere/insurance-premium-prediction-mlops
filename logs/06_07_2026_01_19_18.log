@@ -1,0 +1,15 @@
+[ 2026-06-07 01:19:18,409 ] 81 root - INFO - Data ingestion component started.
+[ 2026-06-07 01:19:18,409 ] 22 root - INFO - Exporting data from MongoDB to feature store started.
+[ 2026-06-07 01:19:19,347 ] 31 root - INFO - MongoDB connection established successfully.
+[ 2026-06-07 01:19:19,347 ] 24 root - INFO - Exporting collection [insurance_data] as DataFrame
+[ 2026-06-07 01:19:19,682 ] 35 root - INFO - Data exported from MongoDB successfully. Shape: (1338, 7)
+[ 2026-06-07 01:19:19,691 ] 36 root - INFO - Data exported to feature store successfully. File path: artifacts\06_07_2026_01_19_15\data_ingestion\feature_store\insurance.csv
+[ 2026-06-07 01:19:19,692 ] 48 root - INFO - Train-test split started.
+[ 2026-06-07 01:19:19,702 ] 71 root - INFO - Train-test split completed. Train shape: (1070, 7), Test shape: (268, 7)
+[ 2026-06-07 01:19:19,703 ] 92 root - INFO - Data ingestion artifact created: DataIngestionArtifact(trained_file_path='artifacts\\06_07_2026_01_19_15\\data_ingestion\\ingested\\train.csv', test_file_path='artifacts\\06_07_2026_01_19_15\\data_ingestion\\ingested\\test.csv')
+[ 2026-06-07 01:19:19,704 ] 86 root - INFO - Data validation started.
+[ 2026-06-07 01:19:19,710 ] 74 root - ERROR - Invalid values found in column [smoker]: {'yes', 'no'}
+[ 2026-06-07 01:19:19,710 ] 74 root - ERROR - Invalid values found in column [smoker]: {'yes', 'no'}
+[ 2026-06-07 01:19:19,715 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_01_19_15\data_validation\drift_report\report.yaml
+[ 2026-06-07 01:19:19,720 ] 146 root - INFO - Invalid train and test files copied successfully.
+[ 2026-06-07 01:19:19,720 ] 157 root - INFO - Data validation artifact: DataValidationArtifact(validation_status=False, valid_train_file_path='artifacts\\06_07_2026_01_19_15\\data_validation\\validated\\train.csv', valid_test_file_path='artifacts\\06_07_2026_01_19_15\\data_validation\\validated\\test.csv', invalid_train_file_path='artifacts\\06_07_2026_01_19_15\\data_validation\\invalid\\train.csv', invalid_test_file_path='artifacts\\06_07_2026_01_19_15\\data_validation\\invalid\\test.csv', drift_report_file_path='artifacts\\06_07_2026_01_19_15\\data_validation\\drift_report\\report.yaml')
