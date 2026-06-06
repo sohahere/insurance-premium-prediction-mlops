@@ -1,13 +1,8 @@
-import sys
-from insurance.logger import logging
-from insurance.exception import InsuranceException
+from insurance.constants import DATABASE_NAME
+from insurance.configuration.mongo_db_connection import MongoDBClient
 
 
-try:
-    logging.info("Exception test started.")
+mongo_client = MongoDBClient(database_name=DATABASE_NAME)
 
-    a = 1 / 0
-
-except Exception as e:
-    logging.error("Division by zero error occurred.")
-    raise InsuranceException(e, sys)
+print("MongoDB reusable connection module is working.")
+print("Database name:", mongo_client.database.name)
