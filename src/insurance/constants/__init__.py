@@ -48,3 +48,12 @@ MODEL_TRAINER_EXPECTED_SCORE = 0.6
 
 MODEL_TRAINER_MODEL_SELECTION_THRESHOLD = 0.005
 MODEL_TRAINER_COMPARISON_REPORT_NAME = "model_comparison_report.yaml"
+
+# Model Evaluation constants
+MODEL_EVALUATION_DIR_NAME = "model_evaluation"
+MODEL_EVALUATION_REPORT_NAME = "evaluation_report.yaml"
+MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE = 0.02
+
+# Model Pusher constants
+MODEL_PUSHER_DIR_NAME = "model_pusher"
+MODEL_PUSHER_SAVED_MODEL_DIR = "saved_model"

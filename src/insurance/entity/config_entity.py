@@ -127,3 +127,35 @@ class ModelTrainerConfig:
             self.model_trainer_dir,
             MODEL_TRAINER_COMPARISON_REPORT_NAME
 )
+class ModelEvaluationConfig:
+    def __init__(self, training_pipeline_config: TrainingPipelineConfig):
+        self.model_evaluation_dir: str = os.path.join(
+            training_pipeline_config.artifact_dir,
+            MODEL_EVALUATION_DIR_NAME
+        )
+
+        self.report_file_path: str = os.path.join(
+            self.model_evaluation_dir,
+            MODEL_EVALUATION_REPORT_NAME
+        )
+
+        self.change_threshold: float = MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE
+
+
+class ModelPusherConfig:
+    def __init__(self, training_pipeline_config: TrainingPipelineConfig):
+        self.model_pusher_dir: str = os.path.join(
+            training_pipeline_config.artifact_dir,
+            MODEL_PUSHER_DIR_NAME
+        )
+
+        self.saved_model_path: str = os.path.join(
+            SAVED_MODEL_DIR,
+            MODEL_TRAINER_TRAINED_MODEL_NAME
+        )
+
+        self.pushed_model_path: str = os.path.join(
+            self.model_pusher_dir,
+            MODEL_PUSHER_SAVED_MODEL_DIR,
+            MODEL_TRAINER_TRAINED_MODEL_NAME
+        )
