@@ -5,7 +5,10 @@ import pandas as pd
 
 from insurance.constants import SCHEMA_FILE_PATH
 from insurance.entity.config_entity import DataValidationConfig
-from insurance.entity.artifact_entity import DataIngestionArtifact, DataValidationArtifact
+from insurance.entity.artifact_entity import (
+    DataIngestionArtifact,
+    DataValidationArtifact,
+)
 from insurance.exception import InsuranceException
 from insurance.logger import logging
 from insurance.utils.main_utils import read_yaml_file, write_yaml_file
@@ -21,6 +24,7 @@ class DataValidation:
             self.data_ingestion_artifact = data_ingestion_artifact
             self.data_validation_config = data_validation_config
             self.schema_config = read_yaml_file(SCHEMA_FILE_PATH)
+
         except Exception as e:
             raise InsuranceException(e, sys)
 
@@ -33,8 +37,8 @@ class DataValidation:
 
             if not status:
                 logging.error(
-                    f"Column count mismatch. Expected: {len(expected_columns)}, "
-                    f"Found: {len(actual_columns)}"
+                    f"Column count mismatch. "
+                    f"Expected: {len(expected_columns)}, Found: {len(actual_columns)}"
                 )
 
             return status
@@ -65,8 +69,12 @@ class DataValidation:
             domain_values = self.schema_config["domain_values"]
 
             for column, allowed_values in domain_values.items():
+                dataframe[column] = dataframe[column].astype(str).str.strip().str.lower()
+
                 actual_values = set(dataframe[column].dropna().unique())
-                allowed_values = set(allowed_values)
+                allowed_values = set(
+                    [str(value).strip().lower() for value in allowed_values]
+                )
 
                 invalid_values = actual_values - allowed_values
 
@@ -88,24 +96,46 @@ class DataValidation:
             train_df = pd.read_csv(self.data_ingestion_artifact.trained_file_path)
             test_df = pd.read_csv(self.data_ingestion_artifact.test_file_path)
 
+            train_column_count_status = self.validate_number_of_columns(train_df)
+            train_required_column_status = self.validate_required_columns(train_df)
+            train_domain_value_status = self.validate_domain_values(train_df)
+
+            test_column_count_status = self.validate_number_of_columns(test_df)
+            test_required_column_status = self.validate_required_columns(test_df)
+            test_domain_value_status = self.validate_domain_values(test_df)
+
             train_status = (
-                self.validate_number_of_columns(train_df)
-                and self.validate_required_columns(train_df)
-                and self.validate_domain_values(train_df)
+                train_column_count_status
+                and train_required_column_status
+                and train_domain_value_status
             )
 
             test_status = (
-                self.validate_number_of_columns(test_df)
-                and self.validate_required_columns(test_df)
-                and self.validate_domain_values(test_df)
+                test_column_count_status
+                and test_required_column_status
+                and test_domain_value_status
             )
 
             validation_status = train_status and test_status
 
             validation_report = {
                 "validation_status": validation_status,
-                "train_status": train_status,
-                "test_status": test_status,
+                "train_status": {
+                    "overall_status": train_status,
+                    "column_count_status": train_column_count_status,
+                    "required_column_status": train_required_column_status,
+                    "domain_value_status": train_domain_value_status,
+                    "columns": train_df.columns.tolist(),
+                    "shape": train_df.shape,
+                },
+                "test_status": {
+                    "overall_status": test_status,
+                    "column_count_status": test_column_count_status,
+                    "required_column_status": test_required_column_status,
+                    "domain_value_status": test_domain_value_status,
+                    "columns": test_df.columns.tolist(),
+                    "shape": test_df.shape,
+                },
                 "message": "Data validation completed.",
             }
 
@@ -116,7 +146,10 @@ class DataValidation:
             )
 
             if validation_status:
-                os.makedirs(self.data_validation_config.valid_data_dir, exist_ok=True)
+                os.makedirs(
+                    self.data_validation_config.valid_data_dir,
+                    exist_ok=True,
+                )
 
                 shutil.copy(
                     self.data_ingestion_artifact.trained_file_path,
@@ -131,7 +164,10 @@ class DataValidation:
                 logging.info("Valid train and test files copied successfully.")
 
             else:
-                os.makedirs(self.data_validation_config.invalid_data_dir, exist_ok=True)
+                os.makedirs(
+                    self.data_validation_config.invalid_data_dir,
+                    exist_ok=True,
+                )
 
                 shutil.copy(
                     self.data_ingestion_artifact.trained_file_path,

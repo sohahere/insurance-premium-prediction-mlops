@@ -1,0 +1,13 @@
+[ 2026-06-07 01:31:39,146 ] 81 root - INFO - Data ingestion component started.
+[ 2026-06-07 01:31:39,146 ] 22 root - INFO - Exporting data from MongoDB to feature store started.
+[ 2026-06-07 01:31:40,126 ] 31 root - INFO - MongoDB connection established successfully.
+[ 2026-06-07 01:31:40,126 ] 24 root - INFO - Exporting collection [insurance_data] as DataFrame
+[ 2026-06-07 01:31:40,503 ] 35 root - INFO - Data exported from MongoDB successfully. Shape: (1338, 7)
+[ 2026-06-07 01:31:40,511 ] 36 root - INFO - Data exported to feature store successfully. File path: artifacts\06_07_2026_01_31_36\data_ingestion\feature_store\insurance.csv
+[ 2026-06-07 01:31:40,522 ] 48 root - INFO - Train-test split started.
+[ 2026-06-07 01:31:40,532 ] 71 root - INFO - Train-test split completed. Train shape: (1070, 7), Test shape: (268, 7)
+[ 2026-06-07 01:31:40,532 ] 92 root - INFO - Data ingestion artifact created: DataIngestionArtifact(trained_file_path='artifacts\\06_07_2026_01_31_36\\data_ingestion\\ingested\\train.csv', test_file_path='artifacts\\06_07_2026_01_31_36\\data_ingestion\\ingested\\test.csv')
+[ 2026-06-07 01:31:40,534 ] 94 root - INFO - Data validation started.
+[ 2026-06-07 01:31:40,546 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_01_31_36\data_validation\drift_report\report.yaml
+[ 2026-06-07 01:31:40,550 ] 164 root - INFO - Valid train and test files copied successfully.
+[ 2026-06-07 01:31:40,550 ] 193 root - INFO - Data validation artifact: DataValidationArtifact(validation_status=True, valid_train_file_path='artifacts\\06_07_2026_01_31_36\\data_validation\\validated\\train.csv', valid_test_file_path='artifacts\\06_07_2026_01_31_36\\data_validation\\validated\\test.csv', invalid_train_file_path='artifacts\\06_07_2026_01_31_36\\data_validation\\invalid\\train.csv', invalid_test_file_path='artifacts\\06_07_2026_01_31_36\\data_validation\\invalid\\test.csv', drift_report_file_path='artifacts\\06_07_2026_01_31_36\\data_validation\\drift_report\\report.yaml')

@@ -25,15 +25,15 @@ drop_columns:
 
 domain_values:
   sex:
-    - male
-    - female
+    - "male"
+    - "female"
 
   smoker:
-    - yes
-    - no
+    - "yes"
+    - "no"
 
   region:
-    - southwest
-    - southeast
-    - northwest
-    - northeast
+    - "southwest"
+    - "southeast"
+    - "northwest"
+    - "northeast"
