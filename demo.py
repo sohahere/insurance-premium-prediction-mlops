@@ -1,8 +1,21 @@
-from insurance.pipeline.training_pipeline import TrainingPipeline
+from insurance.pipeline.prediction_pipeline import CustomData, PredictionPipeline
 
 
-if __name__ == "__main__":
-    training_pipeline = TrainingPipeline()
-    model_pusher_artifact = training_pipeline.run_pipeline()
+custom_data = CustomData(
+    age=29,
+    sex="female",
+    bmi=27.5,
+    children=1,
+    smoker="no",
+    region="southeast",
+)
 
-    print(model_pusher_artifact)
+input_df = custom_data.get_data_as_dataframe()
+
+prediction_pipeline = PredictionPipeline()
+prediction = prediction_pipeline.predict(input_df)
+
+print("Input Data:")
+print(input_df)
+
+print("Predicted insurance charges:", prediction[0])
