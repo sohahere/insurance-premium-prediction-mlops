@@ -1,0 +1,38 @@
+[ 2026-06-07 01:54:58,137 ] 81 root - INFO - Data ingestion component started.
+[ 2026-06-07 01:54:58,138 ] 22 root - INFO - Exporting data from MongoDB to feature store started.
+[ 2026-06-07 01:54:59,192 ] 31 root - INFO - MongoDB connection established successfully.
+[ 2026-06-07 01:54:59,192 ] 24 root - INFO - Exporting collection [insurance_data] as DataFrame
+[ 2026-06-07 01:54:59,589 ] 35 root - INFO - Data exported from MongoDB successfully. Shape: (1338, 7)
+[ 2026-06-07 01:54:59,618 ] 36 root - INFO - Data exported to feature store successfully. File path: artifacts\06_07_2026_01_54_37\data_ingestion\feature_store\insurance.csv
+[ 2026-06-07 01:54:59,618 ] 48 root - INFO - Train-test split started.
+[ 2026-06-07 01:54:59,658 ] 71 root - INFO - Train-test split completed. Train shape: (1070, 7), Test shape: (268, 7)
+[ 2026-06-07 01:54:59,658 ] 92 root - INFO - Data ingestion artifact created: DataIngestionArtifact(trained_file_path='artifacts\\06_07_2026_01_54_37\\data_ingestion\\ingested\\train.csv', test_file_path='artifacts\\06_07_2026_01_54_37\\data_ingestion\\ingested\\test.csv')
+[ 2026-06-07 01:54:59,663 ] 94 root - INFO - Data validation started.
+[ 2026-06-07 01:54:59,710 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_01_54_37\data_validation\drift_report\report.yaml
+[ 2026-06-07 01:54:59,719 ] 164 root - INFO - Valid train and test files copied successfully.
+[ 2026-06-07 01:54:59,720 ] 193 root - INFO - Data validation artifact: DataValidationArtifact(validation_status=True, valid_train_file_path='artifacts\\06_07_2026_01_54_37\\data_validation\\validated\\train.csv', valid_test_file_path='artifacts\\06_07_2026_01_54_37\\data_validation\\validated\\test.csv', invalid_train_file_path='artifacts\\06_07_2026_01_54_37\\data_validation\\invalid\\train.csv', invalid_test_file_path='artifacts\\06_07_2026_01_54_37\\data_validation\\invalid\\test.csv', drift_report_file_path='artifacts\\06_07_2026_01_54_37\\data_validation\\drift_report\\report.yaml')
+[ 2026-06-07 01:54:59,721 ] 111 root - INFO - Data transformation started.
+[ 2026-06-07 01:54:59,733 ] 119 root - INFO - Train dataframe shape before duplicate removal: (1070, 7)
+[ 2026-06-07 01:54:59,733 ] 120 root - INFO - Test dataframe shape before duplicate removal: (268, 7)
+[ 2026-06-07 01:54:59,741 ] 125 root - INFO - Train dataframe shape after duplicate removal: (1070, 7)
+[ 2026-06-07 01:54:59,742 ] 126 root - INFO - Test dataframe shape after duplicate removal: (268, 7)
+[ 2026-06-07 01:54:59,776 ] 102 root - INFO - Preprocessing object created successfully.
+[ 2026-06-07 01:54:59,874 ] 42 root - INFO - Object saved successfully at: artifacts\06_07_2026_01_54_37\data_transformation\transformed_object\preprocessing.pkl
+[ 2026-06-07 01:54:59,874 ] 183 root - INFO - Data transformation artifact created: DataTransformationArtifact(transformed_object_file_path='artifacts\\06_07_2026_01_54_37\\data_transformation\\transformed_object\\preprocessing.pkl', transformed_train_file_path='artifacts\\06_07_2026_01_54_37\\data_transformation\\transformed\\train.npy', transformed_test_file_path='artifacts\\06_07_2026_01_54_37\\data_transformation\\transformed\\test.npy')
+[ 2026-06-07 01:54:59,874 ] 85 root - INFO - Model trainer started.
+[ 2026-06-07 01:55:10,627 ] 113 root - INFO - Training model: LinearRegression
+[ 2026-06-07 01:55:19,161 ] 141 root - INFO - LinearRegression test metrics: {'mae': 2435.870518267655, 'rmse': np.float64(4406.898102492467), 'r2_score': 0.8749055744343985}
+[ 2026-06-07 01:55:19,213 ] 113 root - INFO - Training model: Lasso
+[ 2026-06-07 01:55:25,710 ] 141 root - INFO - Lasso test metrics: {'mae': 2429.4243457586053, 'rmse': np.float64(4399.475328342716), 'r2_score': 0.8753266259974442}
+[ 2026-06-07 01:55:25,751 ] 113 root - INFO - Training model: Ridge
+[ 2026-06-07 01:55:31,401 ] 141 root - INFO - Ridge test metrics: {'mae': 2436.206322728438, 'rmse': np.float64(4403.631428522688), 'r2_score': 0.8750909616333945}
+[ 2026-06-07 01:55:31,455 ] 113 root - INFO - Training model: RandomForest
+[ 2026-06-07 01:55:38,573 ] 141 root - INFO - RandomForest test metrics: {'mae': 2600.4542230932525, 'rmse': np.float64(4704.36019236101), 'r2_score': 0.8574480795635768}
+[ 2026-06-07 01:55:38,627 ] 113 root - INFO - Training model: GradientBoosting
+[ 2026-06-07 01:55:44,747 ] 141 root - INFO - GradientBoosting test metrics: {'mae': 2463.551203507593, 'rmse': np.float64(4447.077427760597), 'r2_score': 0.8726141111848907}
+[ 2026-06-07 01:55:44,798 ] 113 root - INFO - Training model: XGBoost
+[ 2026-06-07 01:55:51,016 ] 141 root - INFO - XGBoost test metrics: {'mae': 2463.29901050962, 'rmse': np.float64(4427.2112210977475), 'r2_score': 0.8737496982559732}
+[ 2026-06-07 01:55:51,040 ] 42 root - INFO - Object saved successfully at: artifacts\06_07_2026_01_54_37\model_trainer\trained_model\model.pkl
+[ 2026-06-07 01:55:51,040 ] 171 root - INFO - Best model: Lasso
+[ 2026-06-07 01:55:51,040 ] 172 root - INFO - Best model test R2 score: 0.8753266259974442
+[ 2026-06-07 01:55:51,040 ] 173 root - INFO - Trained model saved at: artifacts\06_07_2026_01_54_37\model_trainer\trained_model\model.pkl

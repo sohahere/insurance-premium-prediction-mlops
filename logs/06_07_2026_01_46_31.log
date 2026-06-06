@@ -1,0 +1,21 @@
+[ 2026-06-07 01:46:32,343 ] 81 root - INFO - Data ingestion component started.
+[ 2026-06-07 01:46:32,343 ] 22 root - INFO - Exporting data from MongoDB to feature store started.
+[ 2026-06-07 01:46:33,527 ] 31 root - INFO - MongoDB connection established successfully.
+[ 2026-06-07 01:46:33,529 ] 24 root - INFO - Exporting collection [insurance_data] as DataFrame
+[ 2026-06-07 01:46:34,068 ] 35 root - INFO - Data exported from MongoDB successfully. Shape: (1338, 7)
+[ 2026-06-07 01:46:34,092 ] 36 root - INFO - Data exported to feature store successfully. File path: artifacts\06_07_2026_01_46_29\data_ingestion\feature_store\insurance.csv
+[ 2026-06-07 01:46:34,093 ] 48 root - INFO - Train-test split started.
+[ 2026-06-07 01:46:34,116 ] 71 root - INFO - Train-test split completed. Train shape: (1070, 7), Test shape: (268, 7)
+[ 2026-06-07 01:46:34,117 ] 92 root - INFO - Data ingestion artifact created: DataIngestionArtifact(trained_file_path='artifacts\\06_07_2026_01_46_29\\data_ingestion\\ingested\\train.csv', test_file_path='artifacts\\06_07_2026_01_46_29\\data_ingestion\\ingested\\test.csv')
+[ 2026-06-07 01:46:34,120 ] 94 root - INFO - Data validation started.
+[ 2026-06-07 01:46:34,159 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_01_46_29\data_validation\drift_report\report.yaml
+[ 2026-06-07 01:46:34,168 ] 164 root - INFO - Valid train and test files copied successfully.
+[ 2026-06-07 01:46:34,169 ] 193 root - INFO - Data validation artifact: DataValidationArtifact(validation_status=True, valid_train_file_path='artifacts\\06_07_2026_01_46_29\\data_validation\\validated\\train.csv', valid_test_file_path='artifacts\\06_07_2026_01_46_29\\data_validation\\validated\\test.csv', invalid_train_file_path='artifacts\\06_07_2026_01_46_29\\data_validation\\invalid\\train.csv', invalid_test_file_path='artifacts\\06_07_2026_01_46_29\\data_validation\\invalid\\test.csv', drift_report_file_path='artifacts\\06_07_2026_01_46_29\\data_validation\\drift_report\\report.yaml')
+[ 2026-06-07 01:46:34,169 ] 111 root - INFO - Data transformation started.
+[ 2026-06-07 01:46:34,176 ] 119 root - INFO - Train dataframe shape before duplicate removal: (1070, 7)
+[ 2026-06-07 01:46:34,176 ] 120 root - INFO - Test dataframe shape before duplicate removal: (268, 7)
+[ 2026-06-07 01:46:34,180 ] 125 root - INFO - Train dataframe shape after duplicate removal: (1070, 7)
+[ 2026-06-07 01:46:34,180 ] 126 root - INFO - Test dataframe shape after duplicate removal: (268, 7)
+[ 2026-06-07 01:46:34,194 ] 102 root - INFO - Preprocessing object created successfully.
+[ 2026-06-07 01:46:34,445 ] 42 root - INFO - Object saved successfully at: artifacts\06_07_2026_01_46_29\data_transformation\transformed_object\preprocessing.pkl
+[ 2026-06-07 01:46:34,445 ] 183 root - INFO - Data transformation artifact created: DataTransformationArtifact(transformed_object_file_path='artifacts\\06_07_2026_01_46_29\\data_transformation\\transformed_object\\preprocessing.pkl', transformed_train_file_path='artifacts\\06_07_2026_01_46_29\\data_transformation\\transformed\\train.npy', transformed_test_file_path='artifacts\\06_07_2026_01_46_29\\data_transformation\\transformed\\test.npy')

@@ -106,3 +106,24 @@ class DataTransformationConfig:
             DATA_TRANSFORMATION_TRANSFORMED_OBJECT_DIR,
             PREPROCESSING_OBJECT_FILE_NAME
         )
+
+class ModelTrainerConfig:
+    def __init__(self, training_pipeline_config: TrainingPipelineConfig):
+        self.model_trainer_dir: str = os.path.join(
+            training_pipeline_config.artifact_dir,
+            MODEL_TRAINER_DIR_NAME
+        )
+
+        self.trained_model_file_path: str = os.path.join(
+            self.model_trainer_dir,
+            MODEL_TRAINER_TRAINED_MODEL_DIR,
+            MODEL_TRAINER_TRAINED_MODEL_NAME
+        )
+
+        self.expected_score: float = MODEL_TRAINER_EXPECTED_SCORE
+        self.model_selection_threshold: float = MODEL_TRAINER_MODEL_SELECTION_THRESHOLD
+
+        self.model_comparison_report_file_path: str = os.path.join(
+            self.model_trainer_dir,
+            MODEL_TRAINER_COMPARISON_REPORT_NAME
+)
