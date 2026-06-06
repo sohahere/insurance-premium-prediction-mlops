@@ -1,0 +1,71 @@
+[ 2026-06-07 03:47:47,051 ] 172 root - INFO - Training pipeline started.
+[ 2026-06-07 03:47:47,051 ] 32 root - INFO - Starting data ingestion stage.
+[ 2026-06-07 03:47:47,051 ] 81 root - INFO - Data ingestion component started.
+[ 2026-06-07 03:47:47,051 ] 22 root - INFO - Exporting data from MongoDB to feature store started.
+[ 2026-06-07 03:47:48,094 ] 31 root - INFO - MongoDB connection established successfully.
+[ 2026-06-07 03:47:48,095 ] 24 root - INFO - Exporting collection [insurance_data] as DataFrame
+[ 2026-06-07 03:47:48,395 ] 35 root - INFO - Data exported from MongoDB successfully. Shape: (1338, 7)
+[ 2026-06-07 03:47:48,407 ] 36 root - INFO - Data exported to feature store successfully. File path: artifacts\06_07_2026_03_47_33\data_ingestion\feature_store\insurance.csv
+[ 2026-06-07 03:47:48,407 ] 48 root - INFO - Train-test split started.
+[ 2026-06-07 03:47:48,420 ] 71 root - INFO - Train-test split completed. Train shape: (1070, 7), Test shape: (268, 7)
+[ 2026-06-07 03:47:48,420 ] 92 root - INFO - Data ingestion artifact created: DataIngestionArtifact(trained_file_path='artifacts\\06_07_2026_03_47_33\\data_ingestion\\ingested\\train.csv', test_file_path='artifacts\\06_07_2026_03_47_33\\data_ingestion\\ingested\\test.csv')
+[ 2026-06-07 03:47:48,420 ] 44 root - INFO - Data ingestion stage completed.
+[ 2026-06-07 03:47:48,420 ] 53 root - INFO - Starting data validation stage.
+[ 2026-06-07 03:47:48,432 ] 94 root - INFO - Data validation started.
+[ 2026-06-07 03:47:48,467 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_03_47_33\data_validation\drift_report\report.yaml
+[ 2026-06-07 03:47:48,472 ] 164 root - INFO - Valid train and test files copied successfully.
+[ 2026-06-07 03:47:48,472 ] 193 root - INFO - Data validation artifact: DataValidationArtifact(validation_status=True, valid_train_file_path='artifacts\\06_07_2026_03_47_33\\data_validation\\validated\\train.csv', valid_test_file_path='artifacts\\06_07_2026_03_47_33\\data_validation\\validated\\test.csv', invalid_train_file_path='artifacts\\06_07_2026_03_47_33\\data_validation\\invalid\\train.csv', invalid_test_file_path='artifacts\\06_07_2026_03_47_33\\data_validation\\invalid\\test.csv', drift_report_file_path='artifacts\\06_07_2026_03_47_33\\data_validation\\drift_report\\report.yaml')
+[ 2026-06-07 03:47:48,472 ] 66 root - INFO - Data validation stage completed.
+[ 2026-06-07 03:47:48,472 ] 75 root - INFO - Starting data transformation stage.
+[ 2026-06-07 03:47:48,472 ] 111 root - INFO - Data transformation started.
+[ 2026-06-07 03:47:48,500 ] 119 root - INFO - Train dataframe shape before duplicate removal: (1070, 7)
+[ 2026-06-07 03:47:48,500 ] 120 root - INFO - Test dataframe shape before duplicate removal: (268, 7)
+[ 2026-06-07 03:47:48,503 ] 125 root - INFO - Train dataframe shape after duplicate removal: (1070, 7)
+[ 2026-06-07 03:47:48,503 ] 126 root - INFO - Test dataframe shape after duplicate removal: (268, 7)
+[ 2026-06-07 03:47:48,510 ] 102 root - INFO - Preprocessing object created successfully.
+[ 2026-06-07 03:47:48,554 ] 42 root - INFO - Object saved successfully at: artifacts\06_07_2026_03_47_33\data_transformation\transformed_object\preprocessing.pkl
+[ 2026-06-07 03:47:48,554 ] 183 root - INFO - Data transformation artifact created: DataTransformationArtifact(transformed_object_file_path='artifacts\\06_07_2026_03_47_33\\data_transformation\\transformed_object\\preprocessing.pkl', transformed_train_file_path='artifacts\\06_07_2026_03_47_33\\data_transformation\\transformed\\train.npy', transformed_test_file_path='artifacts\\06_07_2026_03_47_33\\data_transformation\\transformed\\test.npy')
+[ 2026-06-07 03:47:48,555 ] 90 root - INFO - Data transformation stage completed.
+[ 2026-06-07 03:47:48,555 ] 99 root - INFO - Starting model trainer stage.
+[ 2026-06-07 03:47:48,555 ] 195 root - INFO - Model trainer started.
+[ 2026-06-07 03:47:50,355 ] 221 root - INFO - Training and tuning model: LinearRegression
+[ 2026-06-07 03:47:59,727 ] 263 root - INFO - LinearRegression train metrics: {'mae': 2464.67851109257, 'rmse': 4418.859361114036, 'r2_score': 0.8647140022416308}
+[ 2026-06-07 03:47:59,728 ] 264 root - INFO - LinearRegression test metrics: {'mae': 2435.870518267655, 'rmse': 4406.898102492467, 'r2_score': 0.8749055744343985}
+[ 2026-06-07 03:47:59,762 ] 221 root - INFO - Training and tuning model: Lasso
+[ 2026-06-07 03:48:05,436 ] 129 root - INFO - Lasso best params: {'alpha': 1.0}
+[ 2026-06-07 03:48:10,528 ] 263 root - INFO - Lasso train metrics: {'mae': 2463.7814605844897, 'rmse': 4418.974086892929, 'r2_score': 0.8647069773550349}
+[ 2026-06-07 03:48:10,528 ] 264 root - INFO - Lasso test metrics: {'mae': 2433.8434016931046, 'rmse': 4404.642731864102, 'r2_score': 0.8750335837920112}
+[ 2026-06-07 03:48:10,559 ] 221 root - INFO - Training and tuning model: Ridge
+[ 2026-06-07 03:48:10,695 ] 129 root - INFO - Ridge best params: {'alpha': 1.0}
+[ 2026-06-07 03:48:15,963 ] 263 root - INFO - Ridge train metrics: {'mae': 2466.4127179444663, 'rmse': 4419.384148906621, 'r2_score': 0.8646818669550647}
+[ 2026-06-07 03:48:15,963 ] 264 root - INFO - Ridge test metrics: {'mae': 2436.206322728438, 'rmse': 4403.631428522688, 'r2_score': 0.8750909616333945}
+[ 2026-06-07 03:48:15,995 ] 221 root - INFO - Training and tuning model: RandomForest
+[ 2026-06-07 03:48:20,958 ] 129 root - INFO - RandomForest best params: {'n_estimators': 50, 'min_samples_split': 2, 'min_samples_leaf': 4, 'max_depth': 5}
+[ 2026-06-07 03:48:28,365 ] 263 root - INFO - RandomForest train metrics: {'mae': 2322.2034784312045, 'rmse': 4237.052766744804, 'r2_score': 0.8756172268960654}
+[ 2026-06-07 03:48:28,365 ] 264 root - INFO - RandomForest test metrics: {'mae': 2515.038346325976, 'rmse': 4441.641618710871, 'r2_score': 0.8729253367837668}
+[ 2026-06-07 03:48:28,398 ] 221 root - INFO - Training and tuning model: GradientBoosting
+[ 2026-06-07 03:48:29,593 ] 129 root - INFO - GradientBoosting best params: {'subsample': 0.8, 'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.05}
+[ 2026-06-07 03:48:34,785 ] 263 root - INFO - GradientBoosting train metrics: {'mae': 2086.4568040123304, 'rmse': 3764.681812364776, 'r2_score': 0.9018050752241589}
+[ 2026-06-07 03:48:34,785 ] 264 root - INFO - GradientBoosting test metrics: {'mae': 2534.3964519194474, 'rmse': 4509.658646003907, 'r2_score': 0.8690036246476163}
+[ 2026-06-07 03:48:34,819 ] 221 root - INFO - Training and tuning model: XGBoost
+[ 2026-06-07 03:48:35,521 ] 129 root - INFO - XGBoost best params: {'subsample': 1.0, 'n_estimators': 200, 'max_depth': 2, 'learning_rate': 0.05, 'colsample_bytree': 1.0}
+[ 2026-06-07 03:48:40,957 ] 263 root - INFO - XGBoost train metrics: {'mae': 2349.308514826628, 'rmse': 4218.668163202906, 'r2_score': 0.8766942807029048}
+[ 2026-06-07 03:48:40,957 ] 264 root - INFO - XGBoost test metrics: {'mae': 2460.4160356743237, 'rmse': 4374.265307619531, 'r2_score': 0.8767513473534714}
+[ 2026-06-07 03:48:40,969 ] 181 root - INFO - Top model by R2 was XGBoost with R2=0.8767513473534714. Selected Lasso because it was within 0.005 R2 of the top model and is simpler/more interpretable.
+[ 2026-06-07 03:48:40,977 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_03_47_33\model_trainer\model_comparison_report.yaml
+[ 2026-06-07 03:48:40,983 ] 42 root - INFO - Object saved successfully at: artifacts\06_07_2026_03_47_33\model_trainer\trained_model\model.pkl
+[ 2026-06-07 03:48:40,983 ] 306 root - INFO - Best model selected: Lasso
+[ 2026-06-07 03:48:40,983 ] 307 root - INFO - Best model params: {'alpha': 1.0}
+[ 2026-06-07 03:48:40,983 ] 308 root - INFO - Best model test R2 score: 0.8750335837920112
+[ 2026-06-07 03:48:40,983 ] 309 root - INFO - Final trained model saved at: artifacts\06_07_2026_03_47_33\model_trainer\trained_model\model.pkl
+[ 2026-06-07 03:48:40,984 ] 112 root - INFO - Model trainer stage completed.
+[ 2026-06-07 03:48:40,984 ] 125 root - INFO - Starting model evaluation stage.
+[ 2026-06-07 03:48:40,984 ] 34 root - INFO - Model evaluation started.
+[ 2026-06-07 03:48:41,026 ] 29 root - INFO - YAML file written successfully at: artifacts\06_07_2026_03_47_33\model_evaluation\evaluation_report.yaml
+[ 2026-06-07 03:48:41,026 ] 70 root - INFO - Model evaluation artifact: ModelEvaluationArtifact(is_model_accepted=True, improved_accuracy=0.0, best_model_path='', trained_model_path='artifacts\\06_07_2026_03_47_33\\model_trainer\\trained_model\\model.pkl', report_file_path='artifacts\\06_07_2026_03_47_33\\model_evaluation\\evaluation_report.yaml')
+[ 2026-06-07 03:48:41,026 ] 141 root - INFO - Model evaluation stage completed.
+[ 2026-06-07 03:48:41,026 ] 150 root - INFO - Starting model pusher stage.
+[ 2026-06-07 03:48:41,028 ] 29 root - INFO - Model pusher started.
+[ 2026-06-07 03:48:41,034 ] 59 root - INFO - Model pushed successfully: ModelPusherArtifact(saved_model_path='saved_models\\model.pkl', pushed_model_path='artifacts\\06_07_2026_03_47_33\\model_pusher\\saved_model\\model.pkl')
+[ 2026-06-07 03:48:41,034 ] 163 root - INFO - Model pusher stage completed.
+[ 2026-06-07 03:48:41,035 ] 197 root - INFO - Training pipeline completed successfully.
