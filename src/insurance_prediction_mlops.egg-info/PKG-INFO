@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: insurance-prediction-mlops
+Version: 0.0.1
+Summary: End-to-end MLOps project for insurance premium prediction
+Author: Soha Ghodeswar
+Author-email: Soha Ghodeswar <twelthgraders@gmail.com>
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: scikit-learn
+Requires-Dist: pymongo
+Requires-Dist: python-dotenv
+Requires-Dist: pyyaml
+Requires-Dist: joblib
+Requires-Dist: mlflow
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: streamlit
+Requires-Dist: python-multipart
+Requires-Dist: xgboost
+Requires-Dist: optuna
+Requires-Dist: dill
+Dynamic: author

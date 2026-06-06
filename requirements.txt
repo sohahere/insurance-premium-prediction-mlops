@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+pymongo
+python-dotenv
+pyyaml
+joblib
+mlflow
+fastapi
+uvicorn
+streamlit
+python-multipart
+xgboost
+optuna
+dill
+-e .
