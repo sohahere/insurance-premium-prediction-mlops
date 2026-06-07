@@ -13,4 +13,5 @@ python-multipart
 xgboost
 optuna
 dill
+evidently
 -e .

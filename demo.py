@@ -1,21 +1,21 @@
-from insurance.pipeline.prediction_pipeline import CustomData, PredictionPipeline
+import os
+
+from insurance.components.drift_simulation import DriftSimulation
 
 
-custom_data = CustomData(
-    age=29,
-    sex="female",
-    bmi=27.5,
-    children=1,
-    smoker="no",
-    region="southeast",
-)
+REFERENCE_DATA_PATH = r"artifacts\06_07_2026_13_04_42\data_validation\validated\train.csv"
+CURRENT_DATA_PATH = r"artifacts\06_07_2026_13_04_42\data_validation\validated\test.csv"
+OUTPUT_DIR = os.path.join("artifacts", "drift_simulation")
 
-input_df = custom_data.get_data_as_dataframe()
 
-prediction_pipeline = PredictionPipeline()
-prediction = prediction_pipeline.predict(input_df)
+if __name__ == "__main__":
+    drift_simulation = DriftSimulation(
+        reference_data_path=REFERENCE_DATA_PATH,
+        current_data_path=CURRENT_DATA_PATH,
+        output_dir=OUTPUT_DIR,
+    )
 
-print("Input Data:")
-print(input_df)
+    drift_report_path = drift_simulation.run()
 
-print("Predicted insurance charges:", round(prediction[0], 2))
+    print("Artificial drift report generated at:")
+    print(drift_report_path)

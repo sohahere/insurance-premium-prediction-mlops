@@ -1,4 +1,5 @@
 import sys
+from insurance.components.data_drift import DataDriftDetector
 
 from insurance.entity.config_entity import (
     TrainingPipelineConfig,
@@ -176,6 +177,15 @@ class TrainingPipeline:
             data_validation_artifact = self.start_data_validation(
                 data_ingestion_artifact=data_ingestion_artifact
             )
+
+            drift_detector = DataDriftDetector(
+                            data_validation_artifact=data_validation_artifact,
+                        drift_report_dir=self.training_pipeline_config.artifact_dir,
+            )
+
+            drift_report_path = drift_detector.initiate_data_drift_detection()
+
+            logging.info(f"Data drift report generated at: {drift_report_path}")
 
             data_transformation_artifact = self.start_data_transformation(
                 data_validation_artifact=data_validation_artifact
