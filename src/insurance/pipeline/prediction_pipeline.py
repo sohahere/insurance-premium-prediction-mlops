@@ -1,10 +1,10 @@
+import os
 import sys
 import pandas as pd
 
 from insurance.constants import SAVED_MODEL_DIR, MODEL_TRAINER_TRAINED_MODEL_NAME
 from insurance.exception import InsuranceException
 from insurance.utils.main_utils import load_object
-import os
 
 
 class CustomData:
@@ -51,6 +51,12 @@ class PredictionPipeline:
                 SAVED_MODEL_DIR,
                 MODEL_TRAINER_TRAINED_MODEL_NAME,
             )
+
+            if not os.path.exists(model_path):
+                raise FileNotFoundError(
+                    f"Model file not found at {model_path}. "
+                    f"Please run training pipeline first."
+                )
 
             model = load_object(model_path)
 
