@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+.git
+.gitignore
+.env
+logs
+artifacts
+mlruns
+notebook
+*.ipynb
