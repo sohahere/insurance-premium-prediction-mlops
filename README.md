@@ -1,6 +1,6 @@
 # Insurance Premium Prediction MLOps System
 
-An end-to-end production-style MLOps project for predicting medical insurance charges using MongoDB, modular ML pipelines, MLflow experiment tracking, data drift monitoring, FastAPI, Streamlit, Docker, GitHub Actions CI, and Streamlit Cloud deployment.
+An end-to-end production-style MLOps project for predicting medical insurance charges using MongoDB, modular ML pipelines, MLflow experiment tracking, data drift monitoring, local SHAP explainability, FastAPI, Streamlit, Docker, GitHub Actions CI, and Streamlit Cloud deployment.
 
 ---
 
@@ -24,6 +24,7 @@ An end-to-end production-style MLOps project for predicting medical insurance ch
 - Used **RandomizedSearchCV** for hyperparameter tuning.
 - Implemented smart model selection to prefer simpler models when performance difference is very small.
 - Added **Evidently AI** data drift reports and artificial drift simulation.
+- Added a **local SHAP explainability demo** to explain individual predictions in simple language.
 - Served predictions using **FastAPI** and deployed public UI using **Streamlit Cloud**.
 - Dockerized the FastAPI service and added **GitHub Actions CI**.
 
@@ -40,6 +41,7 @@ An end-to-end production-style MLOps project for predicting medical insurance ch
 | ML Models | Scikit-learn, XGBoost |
 | Experiment Tracking | MLflow |
 | Data Drift Monitoring | Evidently AI |
+| Model Explainability | SHAP |
 | API | FastAPI, Pydantic, Uvicorn |
 | UI | Streamlit |
 | Containerization | Docker |
@@ -75,6 +77,8 @@ flowchart TD
     Q --> R[GitHub Actions CI]
 
     P --> S[Streamlit Cloud Deployment]
+
+    M --> T[Local SHAP Explainability Demo]
 ```
 
 The project follows a production-style machine learning workflow. The training side handles data ingestion, validation, transformation, model training, experiment tracking, evaluation, and model pushing. The serving side loads the accepted model and exposes predictions through FastAPI and Streamlit.
@@ -84,6 +88,8 @@ MongoDB → Data Ingestion → Data Validation → Data Drift Detection
         → Data Transformation → Model Training → Model Evaluation
         → Model Pusher → Prediction Pipeline → FastAPI / Streamlit
 ```
+
+SHAP explainability is implemented separately as a local demo. It is intentionally not part of the deployed Streamlit app, FastAPI Docker image, or main CI pipeline so that the public prediction app remains lightweight.
 
 ---
 
@@ -179,13 +185,13 @@ The accepted model is evaluated and pushed to:
 saved_models/model.pkl
 ```
 
-This final model is used by the prediction pipeline, FastAPI service, and Streamlit app.
+This final model is used by the prediction pipeline, FastAPI service, Streamlit app, and local SHAP explainability demo.
 
 ---
 
 ## Demo Evidence
 
-This section shows proof that the major parts of the system are working: deployed UI, FastAPI prediction endpoint, MLflow tracking, drift monitoring, Dockerized API, and GitHub Actions CI.
+This section shows proof that the major parts of the system are working: deployed UI, FastAPI prediction endpoint, MLflow tracking, drift monitoring, Dockerized API, GitHub Actions CI, and local SHAP explainability.
 
 ### 1. Live Streamlit Prediction App
 
@@ -304,6 +310,48 @@ This ensures that new code changes do not break the core project setup.
 
 ---
 
+### 8. Local SHAP Explainability Demo
+
+SHAP was added as a local explainability demo to explain individual predictions in simple language.
+
+The deployed Streamlit app is kept lightweight and only returns fast predictions. The SHAP explanation app is run locally because SHAP can be heavier and is mainly used for model interpretation.
+
+The local SHAP demo is designed for two audiences:
+
+| User Type | What They See |
+|---|---|
+| Non-technical user | Simple explanation of why the prediction increased or decreased |
+| Technical user | SHAP waterfall plot and transformed feature impact values |
+
+#### User Input and Prediction
+
+The local SHAP app accepts customer details, calculates BMI, and predicts insurance charges.
+
+![SHAP Demo - Input and Prediction](assets/shap_1.png)
+
+#### Simple Explanation for Normal Users
+
+Instead of only showing technical SHAP values, the app converts the explanation into simple language. It tells the user which factors increased or reduced the predicted insurance charge.
+
+![SHAP Demo - Simple Explanation](assets/shap_2.png)
+
+#### Technical SHAP Details
+
+For technical users, the app also provides SHAP-based explanation details such as feature impact and waterfall-style contribution.
+
+![SHAP Demo - Technical Explanation](assets/shap_3.png)
+
+#### Global SHAP Summary
+
+A SHAP summary plot was also generated to understand the overall feature importance of the trained model.
+
+![SHAP Summary Plot](assets/shap_summary.png)
+
+SHAP is implemented as a separate local explainability demo and is not part of the deployed Streamlit app, FastAPI Docker image, or main CI pipeline. This keeps the production demo lightweight while still showing model interpretability.
+
+
+---
+
 ## Model Training and Selection
 
 The model training component was designed to compare multiple machine learning models instead of relying on a single algorithm.
@@ -378,6 +426,10 @@ insurance-premium-prediction-mlops/
 │   ├── fastapi_swagger.png
 │   ├── github_actions_ci.png
 │   ├── mlflow_runs.png
+│   ├── shap_1.png
+│   ├── shap_2.png
+│   ├── shap_3.png
+│   ├── shap_summary.png
 │   └── streamlit_app.png
 │
 ├── config/
@@ -427,10 +479,12 @@ insurance-premium-prediction-mlops/
 │
 ├── app.py
 ├── streamlit_app.py
+├── local_shap_demo.py
 ├── drift_demo.py
 ├── Dockerfile
 ├── .dockerignore
 ├── requirements.txt
+├── requirements-dev.txt
 ├── pyproject.toml
 ├── setup.py
 └── README.md
@@ -453,8 +507,10 @@ insurance-premium-prediction-mlops/
 | `utils/` | Reusable helper functions for saving/loading objects and YAML files. |
 | `app.py` | FastAPI application for prediction and training routes. |
 | `streamlit_app.py` | Public Streamlit UI for prediction. |
+| `local_shap_demo.py` | Local-only Streamlit app for SHAP explainability. |
 | `Dockerfile` | Containerizes the FastAPI service. |
 | `.github/workflows/ci.yaml` | GitHub Actions CI pipeline. |
+| `requirements-dev.txt` | Development-only dependencies such as SHAP and matplotlib. |
 
 ---
 
@@ -557,6 +613,23 @@ This generates:
 artifacts/drift_simulation/artificial_drift_report.html
 ```
 
+
+### 10. Run Local SHAP Explainability Demo
+
+Install development dependencies:
+
+```bash
+uv pip install -r requirements-dev.txt
+```
+
+Run the local SHAP app:
+
+```bash
+streamlit run local_shap_demo.py
+```
+
+This demo explains individual predictions using simple language and technical SHAP details.
+
 ---
 
 ## Docker Usage
@@ -586,6 +659,10 @@ http://127.0.0.1:8000/docs
 Docker solves the "it works on my machine" problem by packaging the application, dependencies, source code, and runtime environment into one container.
 
 In this project, Docker is used to run the FastAPI prediction service with the trained model included inside the image.
+
+### Docker Scope
+
+Docker is used only for the FastAPI prediction service. SHAP is not required inside the Docker image because explainability is handled separately through a local demo.
 
 ---
 
@@ -626,9 +703,12 @@ In this project:
 | Streamlit UI | Publicly deployed on Streamlit Cloud |
 | FastAPI API | Dockerized and tested locally |
 | Docker Image | Built and validated through GitHub Actions |
+| Local SHAP Explainability | Runs locally only |
 | Full backend CD | Future improvement |
 
 This is an honest free-tier deployment setup: the user-facing Streamlit app is publicly deployed, while the FastAPI backend is containerized and CI-validated.
+
+SHAP is not included in the main CI pipeline because it is a local development/demo dependency, not a production serving dependency.
 
 ---
 
@@ -650,7 +730,7 @@ saved_models/model.pkl
 
 and allows users to enter customer details and receive real-time insurance charge predictions.
 
-FastAPI can be run locally or inside Docker for API-based predictions.
+FastAPI can be run locally or inside Docker for API-based predictions. The SHAP app is intentionally kept local to avoid making the deployed app heavy.
 
 ---
 
@@ -982,9 +1062,26 @@ In real production, drift should be monitored using incoming production data, no
 
 ---
 
+
+### 12. Keeping SHAP Separate from Deployment
+
+**Problem**
+
+SHAP can make the deployed app heavier and slower if it is added directly to the production dependencies.
+
+**Solution**
+
+I implemented SHAP as a separate local explainability demo using `local_shap_demo.py` and development dependencies in `requirements-dev.txt`.
+
+**Learning**
+
+Explainability is important, but production systems should be designed carefully. Heavy analysis tools can be kept separate from lightweight prediction services.
+
+---
+
 ## Design Decisions and Tool Choices
 
-This section explains why specific tools were used and why some tools were intentionally not added in the first version.
+This section explains why specific tools were used and why some tools were intentionally not added to the production path.
 
 ### Why MongoDB Atlas?
 
@@ -1074,6 +1171,21 @@ On every push, it checks whether:
 
 This helps catch errors early when code changes are pushed.
 
+
+### Why SHAP Is Local Only?
+
+SHAP was used to explain model predictions, but it was intentionally kept as a local demo instead of being added to the deployed app.
+
+Reasons:
+
+- SHAP can be computationally heavier than normal prediction.
+- The deployed Streamlit app should remain fast and simple.
+- The FastAPI Docker image should focus only on serving predictions.
+- CI should remain lightweight and focused on core project health.
+- SHAP screenshots in the README still prove that explainability was implemented and tested.
+
+This gives the project both model interpretability and lightweight deployment.
+
 ### Why Lasso Instead of XGBoost?
 
 XGBoost achieved the highest R2 score by a very small margin, but Lasso was selected because it was simpler and nearly equal in performance.
@@ -1121,9 +1233,10 @@ Current deployment setup:
 | Streamlit UI | Publicly deployed |
 | FastAPI | Runs locally and inside Docker |
 | Docker Build | Verified by GitHub Actions |
+| Local SHAP Demo | Runs locally only |
 | Full backend CD | Future improvement |
 
-This was done to keep the project free while still demonstrating deployment, Docker, and CI.
+This was done to keep the project free while still demonstrating deployment, Docker, CI, and explainability.
 
 ---
 
@@ -1257,17 +1370,7 @@ Unit tests can be added for:
 
 This would make the CI pipeline stronger.
 
-### 9. Add Model Explainability
-
-Model explainability can be added using tools like:
-
-- SHAP
-- permutation importance
-- feature importance plots
-
-This would help explain which features influence insurance charges the most.
-
-### 10. Add Cloud Model Registry
+### 9. Add Cloud Model Registry
 
 Instead of storing the final model locally, future versions can use:
 
@@ -1361,6 +1464,12 @@ The training pipeline can be triggered manually, but automatic retraining based 
 
 DVC was not added because the dataset is small and MongoDB Atlas is already used as the central data source. DVC can be added in future versions for dataset and pipeline versioning.
 
+### 8. SHAP Is Local Only
+
+SHAP explainability is implemented as a local demo. It is not part of the deployed Streamlit app, FastAPI Docker image, or main CI pipeline.
+
+This is intentional because the deployed app should remain lightweight and fast.
+
 ---
 
 ## Conclusion
@@ -1373,7 +1482,7 @@ It covers the complete lifecycle:
 Data Source → Data Ingestion → Data Validation → Data Drift Monitoring
 → Data Transformation → Model Training → Experiment Tracking
 → Model Evaluation → Model Pushing → Prediction API → UI Deployment
-→ Docker → CI
+→ Docker → CI → Local Explainability
 ```
 
 The main goal of this project was not only to train a machine learning model, but to build a system that reflects how machine learning projects are structured in real business environments.
@@ -1387,6 +1496,7 @@ Key production-style practices implemented:
 - experiment tracking with MLflow
 - data drift monitoring with Evidently AI
 - model selection based on both performance and simplicity
+- local SHAP explainability for model interpretation
 - FastAPI prediction service
 - Streamlit public deployment
 - Dockerized API
