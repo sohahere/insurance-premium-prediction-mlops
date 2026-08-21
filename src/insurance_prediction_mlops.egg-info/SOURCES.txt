@@ -3,9 +3,11 @@ pyproject.toml
 setup.py
 src/insurance/__init__.py
 src/insurance/components/__init__.py
+src/insurance/components/data_drift.py
 src/insurance/components/data_ingestion.py
 src/insurance/components/data_transformation.py
 src/insurance/components/data_validation.py
+src/insurance/components/drift_simulation.py
 src/insurance/components/model_evaluation.py
 src/insurance/components/model_pusher.py
 src/insurance/components/model_trainer.py
