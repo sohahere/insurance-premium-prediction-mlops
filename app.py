@@ -16,7 +16,7 @@ app = FastAPI(
 )
 
 
-class InsuranceInput(BaseModel):
+class InsuranceInput(BaseModel)
     age: int = Field(..., ge=1, le=100, example=29)
     sex: str = Field(..., example="female")
     bmi: float = Field(..., ge=1, le=100, example=27.5)
